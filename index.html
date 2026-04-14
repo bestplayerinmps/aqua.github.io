@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqua | Roblox Scripter</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:#0a0a0a;
+  color:white;
+  display:flex;
+  justify-content:center;
+}
+.container{
+  max-width:900px;
+  padding:40px 20px;
+  text-align:center;
+}
+h1{
+  font-size:60px;
+  margin-bottom:10px;
+}
+.type{
+  overflow:hidden;
+  border-right:2px solid white;
+  white-space:nowrap;
+  width:0;
+  display:inline-block;
+  animation:typing 1s steps(4,end) forwards, blink .7s infinite;
+}
+@keyframes typing{
+  from{width:0}
+  to{width:4ch}
+}
+@keyframes blink{
+  50%{border-color:transparent}
+}
+p{
+  color:#aaa;
+  line-height:1.6;
+}
+.btn{
+  margin-top:20px;
+  display:inline-block;
+  padding:12px 18px;
+  border-radius:10px;
+  background:#8b5cf6;
+  cursor:pointer;
+}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#111;
+  padding:10px 16px;
+  border-radius:999px;
+  opacity:0;
+  transition:.3s;
+}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1><span class="type">Aqua</span></h1>
+  <p>19 year old Roblox scripter. I build systems, UI, and gameplay stuff that actually feels good in game.</p>
+
+  <div class="btn" onclick="copyDiscord()">Start a Project</div>
+</div>
+
+<div class="toast" id="toast">Discord copied: 56.43</div>
+
+<script>
+function copyDiscord(){
+  navigator.clipboard.writeText("56.43")
+  const t=document.getElementById("toast")
+  t.classList.add("show")
+  setTimeout(()=>t.classList.remove("show"),1500)
+}
+</script>
+
+</body>
+</html>
